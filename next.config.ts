@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 // O Gateway na porta 8080 centraliza todas as requisições do sistema
-const GATEWAY_URL = process.env.GATEWAY_URL ?? "http://localhost:8080";
+const GATEWAY_URL = (process.env.GATEWAY_URL ?? "http://localhost:8080").replace(/\/$/, "");
 
 const nextConfig: NextConfig = {
   async rewrites() {

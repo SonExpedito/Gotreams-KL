@@ -1,32 +1,7 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
-import { AuthProvider } from "./Authcontext";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-export const metadata: Metadata = {
-  title: "Gotreams",
-  description: "Quem se beneficia é quem usa",
-};
-
-export default function RootLayout({ children }: LayoutProps<"/">) {
-  return (
-    <html
-      lang="pt-BR"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">
-        <AuthProvider>{children}</AuthProvider>
-      </body>
-    </html>
-  );
-}
+import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
+import './globals.css';
+import { AuthProvider } from './Authcontext';
+import Shell from './components/Shell';
+export const metadata: Metadata = {title:'Gotreams | Sua próxima live',description:'Descubra lives, crie eventos e reserve seus ingressos.'};
+export default function RootLayout({children}:{children:ReactNode}) {return <html lang="pt-BR"><body><AuthProvider><Shell>{children}</Shell></AuthProvider></body></html>}

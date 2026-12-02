@@ -7,7 +7,7 @@ import {
   realizarLogin,
   registrarUsuario,
   type Usuario,
-} from '@/api/auth';
+} from '@/services/auth';
 
 interface AuthContextValue {
   usuario: Usuario | null;
@@ -72,27 +72,3 @@ export function useAuth() {
   return ctx;
 }
 
-/*
-  USO
-
-  app/layout.tsx (Server Component, só envolve os filhos):
-    <AuthProvider>{children}</AuthProvider>
-
-  Em qualquer Client Component ('use client'):
-    const { usuario, carregando, entrar, sair } = useAuth();
-
-  Proteger uma página (espere 'carregando' acabar antes de redirecionar,
-  senão o F5 sempre joga o usuário para o login):
-    const router = useRouter(); // de 'next/navigation'
-    useEffect(() => {
-      if (!carregando && !usuario) router.replace('/login');
-    }, [carregando, usuario, router]);
-    if (carregando || !usuario) return <p>Carregando...</p>;
-
-  Login e redirecionamento:
-    await entrar(email, senha);
-    router.push('/lives');
-
-  Comprar:
-    comprarIngresso(liveId, usuario.usuarioId, quantidade);
-*/

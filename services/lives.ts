@@ -1,32 +1,9 @@
-export interface Live {
-  id: string;
-  titulo: string;
-  descricao: string;
-  precoIngresso: number;
-  capacidadeMaxima: number;
-}
-
-export type NovaLive = Omit<Live, 'id'>;
-
-export async function listarLives(): Promise<Live[]> {
-  const res = await fetch('/api/lives');
-  if (!res.ok) throw new Error(`Erro ao carregar as lives (HTTP ${res.status}).`);
-  return res.json();
-}
-
-export async function obterLive(id: string): Promise<Live> {
-  const res = await fetch(`/api/lives/${id}`);
-  if (!res.ok) throw new Error(`Erro ao carregar a live (HTTP ${res.status}).`);
-  return res.json();
-}
-
-// POST /lives no serviço produto
-export async function criarLive(dados: NovaLive): Promise<Live> {
-  const res = await fetch('/api/lives', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(dados),
-  });
-  if (!res.ok) throw new Error(`Erro ao criar a live (HTTP ${res.status}).`);
-  return res.json();
-}
+import { api } from './http';
+export interface Live { id:string; titulo:string; descricao:string; precoIngresso:number; capacidadeMaxima:number; vagasOcupadas:number; categoria:string|null; capaUrl:string|null; criadorId:string|null; criadorNome:string|null; }
+export interface NovaLive { titulo:string; descricao:string; precoIngresso:number; capacidadeMaxima:number; categoria:string; capaUrl:string; }
+export const listarLives = () => api<Live[]>('/lives');
+export const obterLive = (id:string) => api<Live>(`/lives/${encodeURIComponent(id)}`);
+export const criarLive = (dados:NovaLive) => api<Live>('/lives',{method:'POST',body:JSON.stringify(dados)});
+export const vagasRestantes = (live:Live) => Math.max(0,live.capacidadeMaxima-(live.vagasOcupadas??0));
+export const moeda = (v:number) => new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Number(v));
+export const categorias = ['Games','Just Chatting','Música','Esportes','Tecnologia','Arte','Outros'];
